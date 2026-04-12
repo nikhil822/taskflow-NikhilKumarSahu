@@ -5,10 +5,10 @@ info:
 
 http:
   method: DELETE
-  url: /tasks/:id
+  url: http://localhost:8090/tasks/:id
   params:
     - name: id
-      value: ""
+      value: a5fb9880-3385-4f35-b4ee-3bbf17a5be3e
       type: path
   auth: inherit
 

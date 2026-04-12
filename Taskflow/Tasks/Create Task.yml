@@ -5,11 +5,22 @@ info:
 
 http:
   method: POST
-  url: /projects/:id/tasks
+  url: http://localhost:8090/projects/:id/tasks
   params:
     - name: id
-      value: ""
+      value: 7e608a0f-099e-44c3-a166-d3ac4c8d7c96
       type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Implement pagination",
+        "desc": "",
+        "status": "todo",
+        "priority": "low",
+        "assignee_id": "c8353408-ec2f-4f0b-8cda-14378cbe4086",
+        "due_date": "2026-04-14"
+      }
   auth: inherit
 
 settings:

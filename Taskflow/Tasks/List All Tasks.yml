@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: /projects/:id/tasks
+  url: http://localhost:8090/projects/:id/tasks
   params:
     - name: id
-      value: ""
+      value: 7e608a0f-099e-44c3-a166-d3ac4c8d7c96
       type: path
   auth: inherit
 

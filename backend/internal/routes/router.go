@@ -4,6 +4,7 @@ import (
 	"assignment/taskflow/internal/auth"
 	"assignment/taskflow/internal/middleware"
 	"assignment/taskflow/internal/projects"
+	"assignment/taskflow/internal/tasks"
 	"database/sql"
 
 	"github.com/gin-gonic/gin"
@@ -28,6 +29,15 @@ func SetupRouter(db *sql.DB) *gin.Engine {
 		projectRoutes.GET("/projects/:id", projectHandler.GetProjectById)
 		projectRoutes.PATCH("/projects/:id", projectHandler.UpdateProject)
 		projectRoutes.DELETE("/projects/:id", projectHandler.DeleteProject)
+	}
+
+	tasksHandler := tasks.NewTasksHandler(db)
+	taskRoutes := router.Group("/", middleware.AuthMiddleware())
+	{
+		taskRoutes.POST("/projects/:id/tasks", tasksHandler.CreateTask)
+		taskRoutes.GET("/projects/:id/tasks", tasksHandler.GetTasks)
+		taskRoutes.PATCH("/tasks/:id", tasksHandler.UpdateTask)
+		taskRoutes.DELETE("/tasks/:id", tasksHandler.DeleteTask)
 	}
 
 	router.GET("/health", func(c *gin.Context) {

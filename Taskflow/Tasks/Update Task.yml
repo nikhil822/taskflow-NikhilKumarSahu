@@ -5,11 +5,22 @@ info:
 
 http:
   method: PATCH
-  url: /tasks/:id
+  url: http://localhost:8090/tasks/:id
   params:
     - name: id
-      value: ""
+      value: a5fb9880-3385-4f35-b4ee-3bbf17a5be3e
       type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Implement pagination",
+        "desc": "",
+        "status": "done",
+        "priority": "low",
+        "assignee_id": "c8353408-ec2f-4f0b-8cda-14378cbe4086",
+        "due_date": "2026-04-14"
+      }
   auth: inherit
 
 settings:
