@@ -85,7 +85,7 @@ docker compose run --rm migrate down 1
 Seeded credentials for immediate login:
 
 - Email: `test@example.com`
-- Password: `password123`
+- Password: `password`
 
 Reseed the database if needed:
 
