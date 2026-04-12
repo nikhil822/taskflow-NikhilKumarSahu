@@ -1,6 +1,6 @@
 # Taskflow Backend
 
-![Architecture Diagram](./assets/architecture-diagram.svg)
+![Architecture Diagram](./assets/architecture.png)
 
 ![Taskflow Screenshot](./assets/taskflow-screenshot.png)
 
