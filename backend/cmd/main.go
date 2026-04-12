@@ -2,6 +2,7 @@ package main
 
 import (
 	"assignment/taskflow/internal/db"
+	"assignment/taskflow/internal/routes"
 	"log"
 	"net/http"
 	"os"
@@ -20,11 +21,13 @@ func main() {
 	defer database.Close()
 
 	log.Println("Successfully connected to the database")
+
+	router := routes.SetupRouter(database)
 	port := os.Getenv("PORT")
 
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("OK"))
 	})
 	log.Println("Server running on port:", port)
-	http.ListenAndServe(":"+port, nil)
+	router.Run(":" + port)
 }

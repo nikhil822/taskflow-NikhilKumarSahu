@@ -5,7 +5,14 @@ info:
 
 http:
   method: POST
-  url: /auth/login
+  url: http://localhost:8090/auth/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "nikhilsahu1312@yahoo.com",
+        "password": "nikil"
+      }
   auth: inherit
 
 settings:

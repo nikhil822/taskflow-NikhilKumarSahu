@@ -5,8 +5,21 @@ info:
 
 http:
   method: POST
-  url: /auth/register
+  url: http://localhost:8090/auth/register
+  body:
+    type: json
+    data: |-
+      {
+        "name":"nikhil",
+        "email": "nikhilsahu1312@yahoo.com",
+        "password":"nikhil"
+      }
   auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8090
 
 settings:
   encodeUrl: true
