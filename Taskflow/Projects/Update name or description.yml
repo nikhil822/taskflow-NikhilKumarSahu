@@ -5,11 +5,18 @@ info:
 
 http:
   method: PATCH
-  url: /projects/:id
+  url: http://localhost:8090/projects/:id
   params:
     - name: id
-      value: ""
+      value: 63b4ba3d-7968-4807-b0ac-fdfa7d19d717
       type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Taskflow full stack assignment",
+        "description": ""
+      }
   auth: inherit
 
 settings:

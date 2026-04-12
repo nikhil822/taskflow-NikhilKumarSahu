@@ -11,7 +11,7 @@ var jwtSecret = []byte("secret") // move to env
 
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		tokenStr, err := c.Cookie("auth_token")
+		tokenStr, err := c.Cookie("token")
 		if err != nil {
 			utils.Error(c, 401, "unauthorized")
 			c.Abort()

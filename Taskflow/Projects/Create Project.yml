@@ -5,7 +5,14 @@ info:
 
 http:
   method: POST
-  url: /projects
+  url: http://localhost:8090/projects
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Taskflow frontend assignment",
+        "description": ""
+      }
   auth: inherit
 
 settings:

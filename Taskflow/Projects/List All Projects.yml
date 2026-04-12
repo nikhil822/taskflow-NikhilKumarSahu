@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: /projects
+  url: http://localhost:8090/projects
   auth: inherit
 
 settings:
