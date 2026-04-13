@@ -1,7 +1,9 @@
 package tasks
 
 import (
+	"assignment/taskflow/internal/utils"
 	"database/sql"
+	"fmt"
 	"log"
 
 	"github.com/gin-gonic/gin"
@@ -85,17 +87,23 @@ func (h *Handler) GetTasks(c *gin.Context) {
 		FROM tasks
 		WHERE project_id = $1
 	`
+	counter := 2
 	args := []interface{}{projectId}
 
 	if status != "" {
-		query += " AND status = $2"
+		query += fmt.Sprintf(" AND status = $%d", counter)
 		args = append(args, status)
+		counter++
 	}
 
 	if assignee != "" {
-		query += " AND assignee_id = $3"
+		query += fmt.Sprintf(" AND assignee_id = $%d", counter)
 		args = append(args, assignee)
+		counter++
 	}
+	limit, offset := utils.GetPagination(c)
+	query += fmt.Sprintf(" ORDER BY created_at DESC LIMIT $%d OFFSET $%d", counter, counter+1)
+	args = append(args, limit, offset)
 
 	rows, err := h.db.Query(query, args...)
 	if err != nil {
@@ -117,7 +125,7 @@ func (h *Handler) GetTasks(c *gin.Context) {
 			"priority": priority,
 		})
 	}
-	c.JSON(200, tasks)
+	c.JSON(200, gin.H{"data": tasks, "page": c.DefaultQuery("page", "1"), "limit": limit})
 }
 
 func (h *Handler) UpdateTask(c *gin.Context) {

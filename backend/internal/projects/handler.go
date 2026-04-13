@@ -1,6 +1,7 @@
 package projects
 
 import (
+	"assignment/taskflow/internal/utils"
 	"database/sql"
 	"log"
 
@@ -42,12 +43,20 @@ func (h *Handler) CreateProject(c *gin.Context) {
 func (h *Handler) GetProjects(c *gin.Context) {
 	userId := c.GetString("user_id")
 
+	limit, offset := utils.GetPagination(c)
+
 	rows, err := h.db.Query(`
-		SELECT DISTINCT p.id, p.name, p.description
+		SELECT p.id, p.name, p.description
 		FROM projects p
-		LEFT JOIN tasks t ON p.id = t.project_id
-		WHERE p.owner_id = $1 OR t.assignee_id = $1
-	`, userId)
+		WHERE p.owner_id = $1
+		   OR EXISTS (
+				SELECT 1
+				FROM tasks t
+				WHERE t.project_id = p.id AND t.assignee_id = $1
+		   )
+		ORDER BY p.created_at DESC
+		LIMIT $2 OFFSET $3
+	`, userId, limit, offset)
 	if err != nil {
 		log.Println("error", err)
 		c.JSON(500, gin.H{"error": "failed to fetch projects"})
@@ -63,7 +72,7 @@ func (h *Handler) GetProjects(c *gin.Context) {
 		projects = append(projects, gin.H{"id": id, "name": name, "description": description})
 	}
 
-	c.JSON(200, projects)
+	c.JSON(200, gin.H{"data": projects, "page": c.DefaultQuery("page", "1"), "limit": limit})
 }
 
 func (h *Handler) GetProjectById(c *gin.Context) {

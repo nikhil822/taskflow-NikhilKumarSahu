@@ -2,12 +2,13 @@ package middleware
 
 import (
 	"assignment/taskflow/internal/utils"
+	"os"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var jwtSecret = []byte("secret") // move to env
+var jwtSecret = []byte(os.Getenv("JWT_SECRET")) // move to env
 
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {

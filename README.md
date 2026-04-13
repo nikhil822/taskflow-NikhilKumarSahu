@@ -12,6 +12,7 @@ Features:
 - User authentication (JWT via cookies)
 - Project management (CRUD)
 - Task management with filtering
+- Offset-based pagination
 - Role-based authorization (owner, assignee, creator)
 - Database migrations & seed data
 - Fully Dockerized setup
@@ -148,6 +149,6 @@ Example login response:
 
 The biggest shortcut here was keeping the implementation intentionally lean. With more time, I would add automated tests for auth, authorization, and task filtering, because those are the areas most likely to regress.
 
-I would also improve a few production-readiness gaps: move JWT secrets and cookie settings into environment variables, tighten request validation and error handling, and add a better startup flow so the API can optionally wait for the database and run migrations more smoothly.
+I would also improve a few production-readiness gaps: cookie settings into environment variables, tighten request validation and error handling, and add a better startup flow so the API can optionally wait for the database and run migrations more smoothly.
 
-On the product side, I would add pagination, richer task filtering, project membership rules beyond owner-or-assignee access, and a frontend client so reviewers could exercise the system in a browser instead of only through Bruno.
+On the product side, I would add cursor based pagination, richer task filtering, project membership rules beyond owner-or-assignee access, and a frontend client so reviewers could exercise the system in a browser instead of only through Bruno.

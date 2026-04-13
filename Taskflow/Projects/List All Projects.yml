@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8090/projects
+  url: http://localhost:8090/projects?page=2
+  params:
+    - name: page
+      value: "2"
+      type: query
   auth: inherit
 
 settings:

@@ -5,10 +5,13 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8090/projects/:id/tasks
+  url: http://localhost:8090/projects/:id/tasks?page=2
   params:
+    - name: page
+      value: "2"
+      type: query
     - name: id
-      value: 7e608a0f-099e-44c3-a166-d3ac4c8d7c96
+      value: d930c637-a85d-4802-85a8-06eab5b32220
       type: path
   auth: inherit
 
